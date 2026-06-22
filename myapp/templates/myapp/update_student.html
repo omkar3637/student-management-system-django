@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Student</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: orange;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkorange;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            text-decoration: none;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Update Student</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ student.name }}">
+
+        <label>Age</label>
+        <input type="number" name="age" value="{{ student.age }}">
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ student.email }}">
+
+        <label>Gender</label>
+        <select name="gender">
+            <option value="M" {% if student.gender == "M" %}selected{% endif %}>Male</option>
+            <option value="F" {% if student.gender == "F" %}selected{% endif %}>Female</option>
+            <option value="O" {% if student.gender == "O" %}selected{% endif %}>Other</option>
+        </select>
+
+        <label>Course</label>
+        <input type="text" name="course" value="{{ student.course }}">
+
+        <button type="submit">Update Student</button>
+    </form>
+
+    <a href="/">← Back to Home</a>
+
+</div>
+
+</body>
+</html>
